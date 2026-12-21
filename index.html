@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f5ef">
+    <title>Stride Uganda — Run together</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Stride Uganda home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>stride<span class="brand-accent">uganda</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#community">Community</a>
+        <a href="#your-week">Your week</a>
+      </nav>
+      <button class="button button-dark header-action" type="button" data-open-run>Log a run <span aria-hidden="true">↗</span></button>
+    </header>
+
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> UGANDA RUNS TOGETHER</p>
+          <h1 id="welcome-title">Every run moves<br><span>us forward.</span></h1>
+          <p class="welcome-copy">Find your pace, meet your people, and see how far Uganda can go.</p>
+          <button class="button button-lime" type="button" data-open-run>Share your run <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-art" aria-label="Illustration of runners on a Kampala road" role="img">
+          <div class="sun"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="road"></div>
+          <div class="runner runner-one"><i></i><b></b><em></em></div>
+          <div class="runner runner-two"><i></i><b></b><em></em></div>
+          <span class="hero-location">KAMPALA, UGANDA <span aria-hidden="true">✳</span></span>
+        </div>
+      </section>
+
+      <section class="week-section" id="your-week" aria-labelledby="week-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR MOMENTUM</p>
+            <h2 id="week-heading">This week <span class="date-range" id="date-range"></span></h2>
+          </div>
+          <span class="week-note">Small steps. Big things.</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card stat-distance">
+            <span class="stat-label">DISTANCE</span>
+            <p><span id="weekly-distance">0</span><small>km</small></p>
+            <span class="stat-caption">Your miles, your story</span>
+            <span class="stat-icon" aria-hidden="true">↗</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">RUNS</span>
+            <p><span id="weekly-runs">0</span><small>runs</small></p>
+            <span class="stat-caption">Every one counts</span>
+            <span class="stat-icon" aria-hidden="true">◷</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">ELEVATION</span>
+            <p><span id="weekly-elevation">0</span><small>m</small></p>
+            <span class="stat-caption">A little more uphill</span>
+            <span class="stat-icon" aria-hidden="true">⌁</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="community-section" id="community" aria-labelledby="community-heading">
+        <div class="section-heading feed-heading">
+          <div>
+            <p class="eyebrow">OUT THERE, TOGETHER</p>
+            <h2 id="community-heading">Community runs <span class="feed-count" id="feed-count">03</span></h2>
+          </div>
+          <label class="filter-label" for="location-filter">Show
+            <select id="location-filter" aria-label="Filter runs by location">
+              <option value="all">All Uganda</option>
+              <option value="Kampala">Kampala</option>
+              <option value="Entebbe">Entebbe</option>
+              <option value="Jinja">Jinja</option>
+            </select>
+          </label>
+        </div>
+        <div class="activity-list" id="activity-list" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>No runs here yet. Be the first to share one.</p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">S</span><span>stride<span class="brand-accent">uganda</span></span></a>
+      <p>Made for the miles we share. <span>🇺🇬</span></p>
+      <span class="footer-tag">RUN YOUR CITY</span>
+    </footer>
+
+    <dialog id="run-dialog" aria-labelledby="dialog-title">
+      <form id="run-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">ADD TO THE MILES</p>
+            <h2 id="dialog-title">Log a run</h2>
+          </div>
+          <button class="close-button" type="button" aria-label="Close dialog" data-close-run>×</button>
+        </div>
+        <label for="runner-name">Your name</label>
+        <input id="runner-name" name="name" autocomplete="name" maxlength="40" placeholder="e.g. Amina" required>
+        <div class="form-row">
+          <div>
+            <label for="run-distance">Distance (km)</label>
+            <input id="run-distance" name="distance" type="number" min="0.1" max="200" step="0.1" placeholder="5.0" required>
+          </div>
+          <div>
+            <label for="run-duration">Time (minutes)</label>
+            <input id="run-duration" name="duration" type="number" min="1" max="1440" step="1" placeholder="30" required>
+          </div>
+        </div>
+        <label for="run-location">Where did you run?</label>
+        <select id="run-location" name="location" required>
+          <option value="Kampala">Kampala</option>
+          <option value="Entebbe">Entebbe</option>
+          <option value="Jinja">Jinja</option>
+          <option value="Other">Somewhere else in Uganda</option>
+        </select>
+        <label for="run-note">A note <span class="optional">(optional)</span></label>
+        <textarea id="run-note" name="note" maxlength="120" rows="2" placeholder="How did it feel?"></textarea>
+        <p class="form-error" id="form-error" role="alert" hidden>We couldn't save your run. Please try again.</p>
+        <button class="button button-dark submit-run" type="submit">Share with the community <span aria-hidden="true">↗</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>
